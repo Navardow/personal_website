@@ -1,9 +1,9 @@
-## ~/.dotfiles
+# ~/.dotfiles
 
 _Dotfiles for my computers (pc and laptop, or any other computers I may acquire in the future)._
 _Configuration is subject to frequent updates and changes. Documentation may not accurately reflect configuration files._
 
-### _"I use arch btw"_
+## _"I use arch btw"_
 
 I previously owned a MacBook Air and ran Windows on my PC. Wanting to learn more about Linux,
 I impulsively sold my MacBook, bought a cheap used Lenovo ThinkPad T14 Gen 1, and that's
@@ -24,7 +24,7 @@ especially if you opt to go the no-DE (Desktop Environment) route.
 I'll go over what I've done myself and talk about some of what I've learned so far. This is my
 dotfiles — what makes my computer uniquely mine.
 
-### Ricing
+## Ricing
 
 ![image of the definition of ricing](/assets/dotfilesimgs/ricingdef.png)
 
@@ -39,17 +39,12 @@ with an infinite number of workspaces stacked vertically.
 
 I won't bore you with the thought process behind all of my ricing decisions. Here's the rest of the setup:
 
-- &emsp;Terminal - Alacritty
-
-- &emsp;Status Bar - Waybar, with my own volume and Spotify popups and a notification center
-
-- &emsp;Launcher - Fuzzel (apps, wifi, bluetooth)
-
-- &emsp;Notifications - Mako
-
-- &emsp;Lock Screen - Hyprlock (Swaylock as fallback)
-
-- &emsp;Wallpaper - Waypaper + Swaybg
+- Terminal - Alacritty
+- Status Bar - Waybar, with my own volume and Spotify popups and a notification center
+- Launcher - Fuzzel (apps, wifi, bluetooth)
+- Notifications - Mako
+- Lock Screen - Hyprlock (Swaylock as fallback)
+- Wallpaper - Waypaper + Swaybg
 
 Everything is themed black and white, and a single `setup.sh` installs every package and
 links the configs with GNU stow, so a fresh Arch install becomes this machine in one command.
@@ -58,7 +53,7 @@ Configuration files are available at _https://www.github.com/NavardoW/dotfiles/_
 
 ![Image of homescreen](/assets/dotfilesimgs/desktop_screenshot.png)
 
-### Practical Tools
+## Practical Tools
 
 Now that we've looked at ricing, let's turn to something more important: the practicality
 of owning a Linux machine, especially as a computer science student.
@@ -89,7 +84,7 @@ Tmux also supports attaching to a session remotely from another machine. Forgot 
 changes before leaving your desk? SSH back in, reattach to the session, and finish the job —
 no lost context, no starting over.
 
-### Is Arch Linux worth it as a computer science student?
+## Is Arch Linux worth it as a computer science student?
 
 Absolutely. There is a lot more to computer science than just programming. Switching to Linux
 isn't some holy grail that will make you a master computer scientist, but becoming a Linux
@@ -102,8 +97,4 @@ given me a better understanding of computers at a lower level, and made me a mor
 
 There's plenty more benefits to using Linux that I can write about, but this would be too long.
 I'll save the rest for another time.
-<br>
-<br>
-<br>
-
-_Navardo Williams - Aug 22, 2026_
+<p class="byline">Navardo Williams, Aug 22, 2026</p>

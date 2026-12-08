@@ -13,7 +13,7 @@
             "title": "Portfolio Site",
             "image": "/assets/portfolioimgs/tnport.png",
             "featured": true,
-            "summary": "Portfolio site, developed using vanilla HTML, CSS, and JavaScript. Runs natively in the browser with a custom implemented SPA router",
+            "summary": "This site. Vanilla HTML, CSS and JavaScript with a hand-written SPA router and Markdown content.",
             "tags": ["html", "css", "javascript"]
          },
          {
@@ -21,7 +21,7 @@
              "title": "~/.dotfiles",
              "image": "/assets/dotfilesimgs/desktop_screenshot.png",
              "featured": true,
-             "summary": "Config for minimal arch linux setup, aimed at maximizing productivity for development.",
+             "summary": "My minimal Arch Linux setup: niri, Neovim and tmux, tuned for development and installed in one command.",
              "tags": ["Linux", "Tmux", "Nvim", "Arch"]
          }
     ]
