@@ -51,7 +51,7 @@ links the configs with GNU stow, so a fresh Arch install becomes this machine in
 
 Configuration files are available at _https://www.github.com/NavardoW/dotfiles/_
 
-![Image of homescreen](/assets/dotfilesimgs/desktop_screenshot.png)
+![Image of homescreen](/assets/dotfilesimgs/desktop_screenshot.webp)
 
 ## Practical Tools
 

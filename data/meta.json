@@ -11,7 +11,7 @@
         {
             "file": "/data/projects/vardowill.md",
             "title": "Portfolio Site",
-            "image": "/assets/portfolioimgs/tnport.png",
+            "image": "/assets/portfolioimgs/tnport.webp",
             "featured": true,
             "summary": "This site. Vanilla HTML, CSS and JavaScript with a hand-written SPA router and Markdown content.",
             "tags": ["html", "css", "javascript"]
@@ -19,7 +19,7 @@
          {
              "file": "/data/projects/dotfiles.md",
              "title": "~/.dotfiles",
-             "image": "/assets/dotfilesimgs/desktop_screenshot.png",
+             "image": "/assets/dotfilesimgs/desktop_screenshot.webp",
              "featured": true,
              "summary": "My minimal Arch Linux setup: niri, Neovim and tmux, tuned for development and installed in one command.",
              "tags": ["Linux", "Tmux", "Nvim", "Arch"]
