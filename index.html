@@ -4,133 +4,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home</title>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>Navardo Williams</title>
+    <meta name="description" content="Navardo Williams, computer science student at City College of New York. Projects, notes and contact.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/png" href="/assets/icons/icon8vblack.png">
     <script>
         try {
-            if (localStorage.getItem("theme") === "dark")
-                document.documentElement.setAttribute("data-theme", "dark");
+            const stored = localStorage.getItem("theme");
+            const dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            if (dark) document.documentElement.setAttribute("data-theme", "dark");
         } catch {}
     </script>
     <link href="/styles/style.css" rel="stylesheet">
-    <script src="/scripts/main.js" type="module" defer></script>
+    <script src="/scripts/main.js" type="module"></script>
 </head>
 <body>
-    <nav>
-        <a href="/" class="logo-wrapper site-link">
-            <img class="logo-icon dark-logo-icon" src="/assets/icons/icon8vblack.png" alt="Logo" />
-            <img class="logo-icon light-logo-icon" src="/assets/icons/icon8vwhite.png" alt="Logo" />
-            <h2 class="logo-name">ardo</h2>
-        </a>
-        <ul class="nav-links">
-            <li><a class="site-link" href="/projects">Projects</a> </li>
-            <li><a class="site-link" href="/contact">Contact</a> </li>
-            <li><a class="site-link" href="/about">About</a> </li>
-        </ul>
-        <button class="theme-toggle-buttons" type="button" aria-label="Toggle theme">
-            <img class="theme-toggle-dark theme-toggle" src="/assets/offswitch.png" alt="">
-            <img class="theme-toggle-light theme-toggle" src="/assets/onswitch.png" alt="">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a href="/" class="wordmark site-link">Navardo Williams</a>
+        <nav aria-label="Main">
+            <ul class="nav-links">
+                <li><a class="site-link" href="/projects">Projects</a></li>
+                <li><a class="site-link" href="/about">About</a></li>
+                <li><a class="site-link" href="/contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+            </svg>
         </button>
-    </nav>
-    <div class="container">
-        <main class="main-content">
-            <div class="home">
-                <section class="intro">
-                    <p class="eyebrow">Portfolio</p>
-                    <h1 class="hero-name"><i>Navardo Williams</i></h1>
-                    <p class="hero-tagline">This is my portfolio, enjoy!</p>
-                    <div class="hero-actions">
-                        <a class="site-link btn btn-solid" href="/projects">View projects &rarr;</a>
-                        <a class="site-link btn btn-ghost" href="/about">About me</a>
+    </header>
+
+    <main id="main" class="main-content" tabindex="-1">
+        <div class="home">
+            <section class="intro">
+                <h1>Navardo Williams</h1>
+                <p class="lede">
+                    Computer science student at City College of New York. I like building
+                    systems from first principles, working close to the metal, and the places
+                    where applied mathematics meets code.
+                </p>
+                <p class="intro-links">
+                    <a class="site-link" href="/projects">Projects</a>
+                    <a class="site-link" href="/about">About</a>
+                    <a class="site-link" href="/contact">Contact</a>
+                </p>
+            </section>
+
+            <section class="section" aria-labelledby="work-heading">
+                <h2 id="work-heading" class="section-label">Selected work</h2>
+                <ul class="work-list featured-list"></ul>
+                <p class="more"><a class="site-link" href="/projects">All projects &rarr;</a></p>
+            </section>
+
+            <section class="section practice" aria-labelledby="practice-heading">
+                <h2 id="practice-heading" class="section-label">On the side</h2>
+                <p class="practice-note">
+                    In my spare time I work through <cite>Competitive Programming 3</cite> and
+                    solve LeetCode problems. It's mostly for fun, and it keeps my
+                    problem-solving in practice.
+                </p>
+                <dl class="practice-stats">
+                    <div class="practice-row uva">
+                        <dt>CP3 exercises on UVa</dt>
+                        <dd>
+                            <span id="solved">&hellip;</span> solved
+                            <span class="sep" aria-hidden="true">/</span>
+                            <span id="submissions">&hellip;</span> submissions
+                            <span class="sep" aria-hidden="true">/</span>
+                            <span id="accepted">&hellip;</span> accepted
+                        </dd>
+                        <dd class="practice-links">
+                            <a href="https://github.com/navardow/UVa-Problems">solutions</a>
+                            <a href="https://uhunt.onlinejudge.org/id/1749010">uHunt</a>
+                        </dd>
                     </div>
-                </section>
-                <section class="featured">
-                    <h3 class="section-label featured-header"><i>Featured</i></h3>
-                    <ul class="featured-list"></ul>
-                </section>
-                <section class="stats">
-                    <div class="uva stat-card">
-                        <div class="uva-stats-head">
-                            <h4>UVa Online Judge</h4>
-                            <p>&bull; Quick glance</p>
-                        </div>
-                        <div class="uva-uname-id">
-                            <h3 class="uva-uname">IskandarSubarashi</h3>
-                            <p class="uva-id">ID: 1749010</p>
-                        </div>
-                        <div class="uva-stats">
-                            <ul class="uva-stat-items">
-                                <li class="subs">
-                                    <p>Submissions</p>
-                                    <span id="submissions">loading...</span>
-                                </li>
-                                <li class="solved">
-                                    <p>Solved</p>
-                                    <span id="solved">loading...</span>
-                                </li>
-                                <li class="accepted">
-                                    <p>Acceptance</p>
-                                    <span id="accepted">loading...</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="uva-links">
-                            <a class="btn btn-ghost" href="https://github.com/navardow/UVa-Problems">
-                                Coded Solutions
-                            </a>
-                            <a class="btn btn-ghost" href="https://uhunt.onlinejudge.org/id/1749010">
-                                uHunt Profile
-                            </a>
-                        </div>
+                    <div class="practice-row leetcode">
+                        <dt>LeetCode</dt>
+                        <dd>
+                            <span id="lc-total">&hellip;</span> solved
+                            <span class="lc-breakdown">(<span id="lc-easy">&hellip;</span> easy,
+                            <span id="lc-medium">&hellip;</span> medium,
+                            <span id="lc-hard">&hellip;</span> hard)</span>
+                            <span class="sep" aria-hidden="true">/</span>
+                            <span id="lc-rate">&hellip;</span> accepted
+                        </dd>
+                        <dd class="practice-links">
+                            <a href="https://leetcode.com/u/IskandarSubarashi/">profile</a>
+                        </dd>
                     </div>
-                    <div class="leetcode stat-card">
-                        <div class="leet-stats-head">
-                            <h4>LeetCode</h4>
-                            <p>&bull; Quick glance</p>
-                        </div>
-                        <div class="leet-uname">
-                            <h3 id="l-uname">Loading...</h3>
-                        </div>
-                        <div class="leet-stats">
-                            <ul class="leet-stat-items">
-                                <li class="leet-total">
-                                    <p>Total Solved</p>
-                                    <span id="lc-total">Loading...</span>
-                                </li>
-                                <li class="leet-row">
-                                    <p>Easy</p>
-                                    <div class="leet-easy-bar leet-bars"></div>
-                                    <span id="lc-easy">-</span>
-                                </li>
-                                <li class="leet-row">
-                                    <p>Medium</p>
-                                    <div class="leet-medium-bar leet-bars"></div>
-                                    <span id="lc-medium">-</span>
-                                </li>
-                                <li class="leet-row">
-                                    <p>Hard</p>
-                                    <div class="leet-hard-bar leet-bars"></div>
-                                    <span id="lc-hard">-</span>
-                                </li>
-                                <li class="leet-rate">
-                                    <p>Acceptance Rate</p>
-                                    <span id="lc-rate">-</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="leet-links">
-                            <a class="btn btn-ghost" href="https://leetcode.com/u/IskandarSubarashi/">Profile With Solutions</a>
-                        </div>
-                    </div>
-                </section>
-                <section class="Working-on">
-                    <h3 style="display: none"><i>Working on</i></h3>
-                </section>
-            </div>
-        </main>
-    </div>
+                </dl>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Navardo Williams</p>
+        <ul class="footer-links">
+            <li><a href="https://github.com/NavardoW">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/navardo-williams-00b670272">LinkedIn</a></li>
+            <li><a class="site-link" href="/contact">Contact</a></li>
+        </ul>
+    </footer>
 </body>
 
 </html>

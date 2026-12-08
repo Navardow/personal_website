@@ -1,21 +1,21 @@
 export default function init_theme_toggle() {
-    const theme_toggle_btns = document.querySelectorAll(
-        ".theme-toggle-buttons",
-    );
+    const button = document.querySelector(".theme-toggle");
+    const root = document.documentElement;
+    const is_dark = () => root.getAttribute("data-theme") === "dark";
+    const sync = () => button.setAttribute("aria-pressed", String(is_dark()));
 
     const set_theme = (theme) => {
-        localStorage.setItem("theme", theme);
-        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("theme", theme);
+        } catch {}
+        root.setAttribute("data-theme", theme);
+        sync();
     };
 
-    theme_toggle_btns.forEach((b) =>
-        b.addEventListener("click", () => {
-            // flip from the current theme, so a click anywhere on the button works
-            const is_dark =
-                document.documentElement.getAttribute("data-theme") === "dark";
-            const toggle = () => set_theme(is_dark ? "light" : "dark");
-            if (!document.startViewTransition) return toggle();
-            document.startViewTransition(toggle);
-        }),
-    );
+    sync();
+    button.addEventListener("click", () => {
+        const toggle = () => set_theme(is_dark() ? "light" : "dark");
+        if (!document.startViewTransition) return toggle();
+        document.startViewTransition(toggle);
+    });
 }
