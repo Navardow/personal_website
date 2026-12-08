@@ -8,9 +8,9 @@ My portfolio site, built with vanilla HTML, CSS and JavaScript (no framework, no
 
 - **Single-page app with a custom router.** Navigation uses the History API. Pages are written in Markdown, fetched in parallel on first load, and rendered with [marked](https://marked.js.org/).
 - **Content in data files.** Projects, the About page and the Contact page are driven by `data/meta.json` and the Markdown files in `data/`.
-- **Live coding stats.** The home page shows a quick look at my [UVa Online Judge](https://uhunt.onlinejudge.org/id/1749010) and [LeetCode](https://leetcode.com/u/IskandarSubarashi/) progress. Stats are fetched daily by scheduled Netlify Functions and cached in Netlify Blobs.
-- **Projects timeline.** An SVG timeline fills in as you scroll.
-- **Light/dark theme** that remembers your choice.
+- **Practice stats.** A small "On the side" section on the home page shows a few numbers from the [Competitive Programming 3](https://uhunt.onlinejudge.org/id/1749010) exercises I solve on UVa Online Judge and from [LeetCode](https://leetcode.com/u/IskandarSubarashi/), which I do for fun to keep my problem-solving sharp. They are fetched daily by scheduled Netlify Functions and cached in Netlify Blobs.
+- **Light/dark theme** that follows the system setting and remembers your choice.
+- **Minimal, dependency-free styling.** One stylesheet, system fonts, no web font requests.
 
 ## Project structure
 
@@ -25,9 +25,9 @@ scripts/
   router.js             # SPA router + Markdown rendering
   inject.mjs            # renders UVa / LeetCode stats
   cleaner.js            # processes raw uHunt submissions
-  timeline.js           # projects timeline
-  theme-toggle.js, underline.js, card.js, projects.js, data.js
-styles/                 # CSS split by section
+  projects.js           # project list items (home + /projects)
+  theme-toggle.js, underline.js, data.js
+styles/style.css        # all styles
 netlify/functions/
   uva-refresh.mjs       # @daily: fetch uHunt -> blob cache
   leet-refresh.mjs      # @daily: fetch LeetCode GraphQL -> blob cache
@@ -43,7 +43,7 @@ npm install
 npx netlify dev      # full site incl. functions at http://localhost:8888
 ```
 
-`npm run dev` starts a plain browser-sync server with live reload. It doesn't run the Netlify Functions, so the stats will show "unavailable".
+`npm run dev` starts a plain browser-sync server with live reload. It doesn't run the Netlify Functions, so the stats will show as unavailable.
 
 To fill the stats cache locally, invoke the refresh functions:
 
