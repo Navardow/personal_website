@@ -1,15 +1,13 @@
 import { marked as convert } from "https://cdn.jsdelivr.net/npm/marked@18.0.5/+esm";
 import { meta } from "./data.js";
 
+const SITE_NAME = "Navardo Williams";
+
 const renderer = {
     image({ href, title, text }) {
-        return `<img src="${href}" alt="${text}" class="md-img"${
+        return `<img src="${href}" alt="${text}" loading="lazy" decoding="async"${
             title ? ` title="${title}"` : ""
         }>`;
-    },
-    paragraph({ tokens }) {
-        const text = this.parser.parseInline(tokens);
-        return `<p class="md-p-text">${text}</p>`;
     },
 };
 
@@ -44,18 +42,24 @@ export const router = {
         router.set_title(path);
 
         const main_content = document.querySelector(".main-content");
-        main_content.innerHTML = "<h3>loading...</h3>";
+        if (!routes_ready)
+            main_content.innerHTML = `<p class="loading">Loading&hellip;</p>`;
         const html = await router.get_route(path);
+        // a newer navigation finished first
+        if (window.current_location !== path) return;
         router.set_title(path);
 
         // live elements (home, /projects) are moved in; markdown routes are strings
         if (html instanceof Node) {
             main_content.replaceChildren(html);
         } else {
-            const page = path.slice(1);
-            main_content.innerHTML = ["about", "contact"].includes(page)
-                ? `<article class="page page-${page}">${html}</article>`
-                : html;
+            const page = path.split("/").filter(Boolean).join("-") || "home";
+            main_content.innerHTML = `<article class="prose page-${page}">${html}</article>`;
+        }
+
+        if (push) {
+            window.scrollTo(0, 0);
+            main_content.focus({ preventScroll: true });
         }
     },
 
@@ -65,11 +69,13 @@ export const router = {
 
     set_title(path) {
         if (routes_ready && !Object.hasOwn(routes, path)) {
-            document.title = "Not found";
+            document.title = `Not found | ${SITE_NAME}`;
             return;
         }
-        const name = path.split("/").filter(Boolean).pop() ?? "Home";
-        document.title = name.charAt(0).toUpperCase() + name.slice(1);
+        const name = path.split("/").filter(Boolean).pop();
+        document.title = name
+            ? `${name.charAt(0).toUpperCase() + name.slice(1)} | ${SITE_NAME}`
+            : SITE_NAME;
     },
 
     async get_route(path) {
@@ -78,15 +84,9 @@ export const router = {
         }
         return (
             routes[path] ??
-            `<section class="intro">
-                <p class="eyebrow">404</p>
-                <h1 class="hero-name"><i>Page not found</i></h1>
-                <p class="hero-tagline">What you're looking for doesn't exist.</p>
-                <div class="hero-actions">
-                    <a class="site-link btn btn-solid" href="/">Back home &rarr;</a>
-                    <a class="site-link btn btn-ghost" href="/projects">View projects</a>
-                </div>
-            </section>`
+            `<h1>Page not found</h1>
+            <p>There's nothing at this address.</p>
+            <p><a class="site-link" href="/">Back home</a></p>`
         );
     },
 
