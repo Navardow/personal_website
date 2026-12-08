@@ -232,13 +232,6 @@ img {
     color: var(--muted);
 }
 
-.intro-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin: 1.75rem 0 0;
-}
-
 .section {
     margin-top: clamp(4rem, 12vw, 6rem);
 }
@@ -356,6 +349,10 @@ img {
 }
 
 /* pages and write-ups rendered from markdown */
+
+.prose {
+    overflow-wrap: break-word;
+}
 
 .prose h1,
 .page-title {
@@ -481,7 +478,7 @@ img {
         padding-top: 1.75rem;
     }
 
-    .nav-links {
+    .site-header nav {
         order: 3;
         width: 100%;
     }
