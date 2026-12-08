@@ -14,7 +14,8 @@ async function uva_stats(root = document) {
     const submissions = el("submissions");
     submissions.textContent = data.submissions.length;
     const solved = el("solved");
-    solved.textContent = data.accepted.length;
+    // caches written before solved_ids existed last until the next daily refresh
+    solved.textContent = (data.solved_ids ?? data.accepted).length;
     const acceptance_per = el("accepted");
     acceptance_per.textContent = `${(
         (data.accepted.length / data.submissions.length) *

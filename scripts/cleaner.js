@@ -6,12 +6,15 @@ export function cleaner({ subs: submissions }) {
         attempted_ids.add(e[1]);
     });
 
+    const solved_ids = new Set(accepted.map((e) => e[1]));
+
     const acceptance_percentage = accepted.length / submissions.length;
 
     return {
         submissions,
         attempted_ids: [...attempted_ids],
         accepted,
+        solved_ids: [...solved_ids],
         acceptance_percentage,
     };
 }
