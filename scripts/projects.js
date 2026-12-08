@@ -1,46 +1,36 @@
-function create_proj_card(project) {
-    const project_item = document.createElement("li");
-    project_item.classList.add("project-item");
-
-    if (project.image) {
-        const project_img = document.createElement("img");
-        project_img.classList.add("project-img");
-        project_img.src = project.image;
-        project_img.alt = project.title;
-        project_item.append(project_img);
-    }
-
-    const project_body = document.createElement("div");
-    project_body.classList.add("project-body");
-
-    const project_title = document.createElement("h3");
-    project_title.classList.add("project-title");
-    project_title.textContent = project?.title;
-
-    const project_summary = document.createElement("p");
-    project_summary.classList.add("project-summary");
-    project_summary.textContent = project.summary;
-
-    const project_card_foot = document.createElement("div");
-    project_card_foot.classList.add("project-card-foot");
-
-    const project_tags = document.createElement("ul");
-    project_tags.classList.add("project-tags");
-    project.tags?.forEach((t) => {
-        const tag = document.createElement("li");
-        tag.textContent = t;
-        project_tags.append(tag);
-    });
-
-    const project_link = document.createElement("a");
-    project_link.classList.add("project-link", "site-link");
-    project_link.textContent = "Click to view →";
-
-    project_card_foot.append(project_tags, project_link);
-    project_body.append(project_title, project_summary, project_card_foot);
-    project_item.append(project_body);
-
-    return project_item;
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
 }
 
-export { create_proj_card };
+export function create_work_item(project, href, { image = false, heading = "h3" } = {}) {
+    const item = el("li", "work-item");
+
+    if (image && project.image) {
+        const img = el("img", "work-img");
+        img.src = project.image;
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        item.append(img);
+    }
+
+    const title = el(heading, "work-title");
+    const link = el("a", "site-link", project.title);
+    link.href = href;
+    title.append(link);
+    item.append(title);
+
+    if (project.summary) item.append(el("p", "", project.summary));
+
+    if (project.tags?.length) {
+        const tags = el("ul", "tags meta");
+        tags.setAttribute("aria-label", "Tags");
+        project.tags.forEach((t) => tags.append(el("li", "", t.toLowerCase())));
+        item.append(tags);
+    }
+
+    return item;
+}

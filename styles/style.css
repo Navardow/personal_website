@@ -260,22 +260,22 @@ img {
     border-bottom: 1px solid var(--rule);
 }
 
-.work-item h3 {
+.work-title {
     font-size: 1.125rem;
 }
 
-.work-item h3 a {
+.work-title a {
     text-decoration: none;
 }
 
 /* the title link covers the whole row, so the row is one tab stop */
-.work-item h3 a::after {
+.work-title a::after {
     content: "";
     position: absolute;
     inset: 0;
 }
 
-.work-item:hover h3 a {
+.work-item:hover .work-title a {
     text-decoration: underline;
     text-decoration-color: currentColor;
 }
@@ -357,7 +357,8 @@ img {
 
 /* pages and write-ups rendered from markdown */
 
-.prose h1 {
+.prose h1,
+.page-title {
     margin-bottom: 2rem;
     font-size: clamp(1.875rem, 5vw, 2.5rem);
     letter-spacing: -0.03em;

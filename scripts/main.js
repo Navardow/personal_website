@@ -1,8 +1,7 @@
 import { meta } from "./data.js";
 import { router } from "./router.js";
 import { set_active_link } from "./underline.js";
-import { create_proj_card } from "./projects.js";
-import create_card from "./card.js";
+import { create_work_item } from "./projects.js";
 import init_theme_toggle from "./theme-toggle.js";
 import { uva_stats, leet_stats } from "./inject.mjs";
 
@@ -10,7 +9,7 @@ const home = document.querySelector(".home");
 
 projects_page();
 init_theme_toggle();
-init_featured_section(meta.projects.filter((p) => p.featured == true));
+init_featured_section(meta.projects?.filter((p) => p.featured) ?? []);
 router.set_route("/", home);
 
 // stats fill in the background, into the home element wherever it currently is
@@ -42,21 +41,24 @@ async function navigate(path, options) {
 }
 
 function init_featured_section(featured) {
-    const featuredList = document.querySelector(".featured-list");
-    featured?.forEach((p) => {
-        const card = create_card(p);
-        card.querySelector(".site-link").href = router.normalize_path(p.file);
-        featuredList.append(card);
-    });
+    const list = document.querySelector(".featured-list");
+    featured.forEach((p) =>
+        list.append(create_work_item(p, router.normalize_path(p.file))),
+    );
 }
 
 function projects_page() {
-    const project_list = document.createElement("ul");
-    project_list.classList.add("project-list");
-    meta.projects?.forEach((p) => {
-        const card = create_proj_card(p);
-        card.querySelector(".site-link").href = router.normalize_path(p.file);
-        project_list.append(card);
-    });
-    router.set_route("/projects", project_list);
+    const page = document.createElement("div");
+    page.className = "projects-page";
+    page.innerHTML = `<h1 class="page-title">Projects</h1>`;
+
+    const list = document.createElement("ul");
+    list.className = "work-list project-list";
+    meta.projects?.forEach((p) =>
+        list.append(
+            create_work_item(p, router.normalize_path(p.file), { image: true, heading: "h2" }),
+        ),
+    );
+    page.append(list);
+    router.set_route("/projects", page);
 }
