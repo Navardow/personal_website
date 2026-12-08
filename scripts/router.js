@@ -26,7 +26,7 @@ const files = [
 let routes_ready = false;
 
 // one failed file must not block every route; missing ones fall through to the 404
-Promise.allSettled(
+const routes_loaded = Promise.allSettled(
     files.map(async (file) => {
         const res = await fetch(file);
         // the SPA fallback answers missing files with index.html, so a 200 isn't enough
@@ -73,9 +73,7 @@ export const router = {
     },
 
     async get_route(path) {
-        while (!routes_ready) {
-            await new Promise((res) => setTimeout(res, 20));
-        }
+        await routes_loaded;
         return (
             routes[path] ??
             `<section class="intro">
